@@ -1,0 +1,115 @@
+{
+  "depot": "Warehouse",
+  "van_capacity": 12,
+  "urgency_scale": 60,
+  "avg_speed_kmph": 15.0,
+  "service_time_hours": 0.25,
+  "parcels": [
+    {
+      "parcel_id": "P1",
+      "destination": "Sector_A",
+      "weight": 4,
+      "priority_value": 45,
+      "deadline": 2
+    },
+    {
+      "parcel_id": "P2",
+      "destination": "Sector_B",
+      "weight": 3,
+      "priority_value": 35,
+      "deadline": 1
+    },
+    {
+      "parcel_id": "P3",
+      "destination": "Sector_C",
+      "weight": 5,
+      "priority_value": 60,
+      "deadline": 3
+    },
+    {
+      "parcel_id": "P4",
+      "destination": "Sector_D",
+      "weight": 2,
+      "priority_value": 30,
+      "deadline": 1
+    },
+    {
+      "parcel_id": "P5",
+      "destination": "Sector_E",
+      "weight": 4,
+      "priority_value": 50,
+      "deadline": 2
+    },
+    {
+      "parcel_id": "P6",
+      "destination": "Sector_F",
+      "weight": 6,
+      "priority_value": 55,
+      "deadline": 8
+    },
+    {
+      "parcel_id": "P7",
+      "destination": "Sector_B",
+      "weight": 1,
+      "priority_value": 20,
+      "deadline": 2
+    }
+  ],
+  "edges": [
+    [
+      "Warehouse",
+      "Sector_A",
+      4
+    ],
+    [
+      "Warehouse",
+      "Sector_B",
+      2
+    ],
+    [
+      "Warehouse",
+      "Sector_D",
+      6
+    ],
+    [
+      "Sector_A",
+      "Sector_B",
+      3
+    ],
+    [
+      "Sector_A",
+      "Sector_C",
+      5
+    ],
+    [
+      "Sector_B",
+      "Sector_C",
+      4
+    ],
+    [
+      "Sector_B",
+      "Sector_D",
+      3
+    ],
+    [
+      "Sector_C",
+      "Sector_E",
+      2
+    ],
+    [
+      "Sector_D",
+      "Sector_E",
+      4
+    ],
+    [
+      "Sector_D",
+      "Sector_F",
+      5
+    ],
+    [
+      "Sector_E",
+      "Sector_F",
+      3
+    ]
+  ]
+}

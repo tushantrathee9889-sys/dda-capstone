@@ -1,0 +1,141 @@
+==============================================================================
+         INTELLIGENT COURIER PLANNING SYSTEM - EXECUTION TRACE
+         Student: Tushant Rahtee | Roll No: 2501660047
+         Input Source: sample_data.json | Urgency Scale: 60
+==============================================================================
+
+[PHASE 1] INPUT PARCELS & DELIVERY GRAPH (WITH DEADLINE URGENCY SCORING)
+Depot: Warehouse | Delivery Van Capacity: 12 kg
+Effective Priority Formula: Base Priority + round(60 / Deadline)
+
+ID    Dest       Wt(kg)  BasePri  Deadl(h)  UrgBonus  EffScore 
+--------------------------------------------------------------
+P1    Sector_A   4       45       2         +30       75       
+P2    Sector_B   3       35       1         +60       95       
+P3    Sector_C   5       60       3         +20       80       
+P4    Sector_D   2       30       1         +60       90       
+P5    Sector_E   4       50       2         +30       80       
+P6    Sector_F   6       55       8         +8        63       
+P7    Sector_B   1       20       2         +30       50       
+
+Graph Representation (Adjacency List):
+  Warehouse    -> Sector_A (4 km), Sector_B (2 km), Sector_D (6 km)
+  Sector_A     -> Warehouse (4 km), Sector_B (3 km), Sector_C (5 km)
+  Sector_B     -> Warehouse (2 km), Sector_A (3 km), Sector_C (4 km), Sector_D (3 km)
+  Sector_D     -> Warehouse (6 km), Sector_B (3 km), Sector_E (4 km), Sector_F (5 km)
+  Sector_C     -> Sector_A (5 km), Sector_B (4 km), Sector_E (2 km)
+  Sector_E     -> Sector_C (2 km), Sector_D (4 km), Sector_F (3 km)
+  Sector_F     -> Sector_D (5 km), Sector_E (3 km)
+
+==============================================================================
+[PHASE 2] MERGE SORT PRIORITIZATION & DEADLINE-AWARE 0/1 KNAPSACK DP
+==============================================================================
+
+Sorted Parcels (by Deadline ASC, Effective Priority DESC):
+  1. P2 -> Sector_B   | Deadline: 1h | Base: 35  | EffScore: 95  | Weight: 3 kg
+  2. P4 -> Sector_D   | Deadline: 1h | Base: 30  | EffScore: 90  | Weight: 2 kg
+  3. P5 -> Sector_E   | Deadline: 2h | Base: 50  | EffScore: 80  | Weight: 4 kg
+  4. P1 -> Sector_A   | Deadline: 2h | Base: 45  | EffScore: 75  | Weight: 4 kg
+  5. P7 -> Sector_B   | Deadline: 2h | Base: 20  | EffScore: 50  | Weight: 1 kg
+  6. P3 -> Sector_C   | Deadline: 3h | Base: 60  | EffScore: 80  | Weight: 5 kg
+  7. P6 -> Sector_F   | Deadline: 8h | Base: 55  | EffScore: 63  | Weight: 6 kg
+
+Deadline-Aware 0/1 Knapsack DP Table (Capacity = 12 kg):
+Item / Cap       0    1    2    3    4    5    6    7    8    9   10   11   12
+------------------------------------------------------------------------------
+0 (None)         0    0    0    0    0    0    0    0    0    0    0    0    0
+P2 (w=3)         0    0    0   95   95   95   95   95   95   95   95   95   95
+P4 (w=2)         0    0   90   95   95  185  185  185  185  185  185  185  185
+P5 (w=4)         0    0   90   95   95  185  185  185  185  265  265  265  265
+P1 (w=4)         0    0   90   95   95  185  185  185  185  265  265  265  265
+P7 (w=1)         0   50   90  140  145  185  235  235  235  265  315  315  315
+P3 (w=5)         0   50   90  140  145  185  235  235  235  265  315  315  315
+P6 (w=6)         0   50   90  140  145  185  235  235  235  265  315  315  315
+
+Optimized Packing Plan (Deadline-Aware):
+  [LOADED] P2 | Dest: Sector_B   | Wt: 3 kg | Base: 35  | EffScore: 95  | Deadline: 1h
+  [LOADED] P4 | Dest: Sector_D   | Wt: 2 kg | Base: 30  | EffScore: 90  | Deadline: 1h
+  [LOADED] P5 | Dest: Sector_E   | Wt: 4 kg | Base: 50  | EffScore: 80  | Deadline: 2h
+  [LOADED] P7 | Dest: Sector_B   | Wt: 1 kg | Base: 20  | EffScore: 50  | Deadline: 2h
+  -> Total Parcels Loaded        : 4 / 7
+  -> Total Weight Used           : 10 / 12 kg
+  -> Max Effective Priority Score: 315 (Base Priority Sum: 135)
+
+==============================================================================
+[PHASE 3] DIJKSTRA SHORTEST PATHS & NEAREST-NEIGHBOR TSP DELIVERY ROUTE
+==============================================================================
+
+Dijkstra Shortest Distances from Warehouse:
+  Warehouse -> Sector_A   : 4.0 km
+  Warehouse -> Sector_B   : 2.0 km
+  Warehouse -> Sector_C   : 6.0 km
+  Warehouse -> Sector_D   : 5.0 km
+  Warehouse -> Sector_E   : 8.0 km
+  Warehouse -> Sector_F   : 10.0 km
+  Warehouse -> Warehouse  : 0.0 km
+
+Step-by-Step Delivery Route (Nearest-Neighbor TSP):
+  Leg 1: Warehouse  -> Sector_B   | Distance:  2.0 km | Road Path: Warehouse -> Sector_B
+  Leg 2: Sector_B   -> Sector_D   | Distance:  3.0 km | Road Path: Sector_B -> Sector_D
+  Leg 3: Sector_D   -> Sector_E   | Distance:  4.0 km | Road Path: Sector_D -> Sector_E
+  Leg 4: Sector_E   -> Warehouse  | Distance:  8.0 km | Road Path: Sector_E -> Sector_C -> Sector_B -> Warehouse
+
+Final Ordered Delivery Route:
+  Warehouse -> Sector_B -> Sector_D -> Sector_E -> Warehouse
+  Total Route Length: 17.0 km
+
+[DEADLINE FEASIBILITY AUDIT]
+Assumptions: Avg Speed = 15 km/h | Stop Service Time = 15 mins
+  P2 (Sector_B  ) | ETA: 0.13h  | Deadline: 1.00h | Status: ON TIME
+  P4 (Sector_D  ) | ETA: 0.58h  | Deadline: 1.00h | Status: ON TIME
+  P5 (Sector_E  ) | ETA: 1.10h  | Deadline: 2.00h | Status: ON TIME
+  P7 (Sector_B  ) | ETA: 0.13h  | Deadline: 2.00h | Status: ON TIME
+==============================================================================
+
+
+==============================================================================
+     AUTOMATED VALIDATION & EDGE-CASE TEST SUITE (ALL 4 SAFEGUARDS)
+==============================================================================
+
+[TEST 1] Deadline Urgency in 0/1 Knapsack (1h Urgent vs 8h Non-Urgent)
+  - Raw Priority Only : Selected P_LATE (deadline=8h)
+  - Deadline-Aware DP : Selected P_URGENT (deadline=1h, EffScore=100)
+  -> PASSED: 1-hour urgent parcel is properly selected over 8-hour parcel!
+
+[TEST 2] Dijkstra & TSP Unreachable Location Detection
+  - Strict Mode Error Caught : Unreachable delivery location(s) from 'Warehouse': Island_Z. Verify road graph connectivity before routing.
+  - Safe Mode Unreachable    : ['Island_Z', 'Unknown_Node']
+  - Safe Mode Valid Route    : Warehouse -> Sector_A -> Warehouse (6.0 km)
+  -> PASSED: Unreachable locations detected & excluded; zero 'inf' routes!
+
+[TEST 3] Graph Validation (Negative, Zero, NaN, Inf & Self-Loop Rejection)
+  - Rejected [Negative distance (-5 km) ]: Invalid distance -5.0 km for edge (Warehouse, Sector_A). Distances must be strictly positive (> 0); Dijkstra's algorithm is unreliable with negative weights.
+  - Rejected [Zero distance (0 km)      ]: Invalid distance 0.0 km for edge (Warehouse, Sector_A). Distances must be strictly positive (> 0); Dijkstra's algorithm is unreliable with negative weights.
+  - Rejected [Infinite distance (inf)   ]: Invalid distance for edge (Warehouse, Sector_A): distance must be a finite number.
+  - Rejected [NaN distance (nan)        ]: Invalid distance for edge (Warehouse, Sector_A): distance must be a finite number.
+  - Rejected [Self-loop (A -> A)        ]: Self-loop detected for node 'Sector_A'. Road edges must connect two distinct locations.
+  -> PASSED: All invalid and negative edges rejected before Dijkstra!
+
+[TEST 4] Parcel Attribute Validation
+  - Rejected [Zero weight       ]: Parcel PX: weight must be a positive integer (got 0).
+  - Rejected [Negative deadline ]: Parcel PY: deadline must be a positive integer in hours (got -1).
+  -> PASSED: Invalid parcel attributes rejected cleanly!
+
+==============================================================================
+     ALL 4 TEST SUITES PASSED SUCCESSFULLY!
+==============================================================================
+
+
+========================================================================================================
+     PHASE 4: MULTI-RUN PERFORMANCE BENCHMARKING (10 Timed Runs + 1 Warm-Up per Dataset)
+========================================================================================================
+Dataset          Nodes  Cap   Sort Avg/Med(ms)   DP Avg/Med(ms)      Dijk Avg/Med(ms)   TSP Avg/Med(ms)   
+--------------------------------------------------------------------------------------------------------
+Tiny (N=10)      8      25     0.0262 / 0.0260    0.1422 / 0.1397     0.0138 / 0.0135    0.0972 / 0.0947  
+Small (N=25)     15     50     0.1002 / 0.0977    0.6566 / 0.6209     0.0288 / 0.0284    0.3359 / 0.3355  
+Medium (N=60)    30     100    0.2981 / 0.2999    2.8362 / 2.8260     0.0519 / 0.0511    1.0856 / 1.0790  
+Large (N=120)    50     150    0.7216 / 0.6811   13.4413 / 12.0132    0.0969 / 0.0938    2.4563 / 2.4605  
+X-Large (N=250)  80     200    1.8524 / 1.8471   29.4625 / 27.8802    0.1722 / 0.1703    8.1208 / 6.2106  
+========================================================================================================
+
+[OK] Saved multi-run Mean & Median chart to: runtime_chart.png

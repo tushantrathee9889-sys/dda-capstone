@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capstone Final Report — Intelligent Courier Planning System (Tushant Rahtee)</title>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --teal: #0F766E;
+      --slate: #334155;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: var(--slate);
+      background: #E2E8F0;
+      margin: 0;
+      padding: 28px 16px;
+      line-height: 1.58;
+    }
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      padding: 44px 52px;
+    }
+    .kicker {
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    h1 {
+      color: var(--navy);
+      font-size: 30px;
+      margin: 6px 0 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 22px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 28px;
+      padding: 14px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+    .meta-grid b { color: var(--navy); }
+    .meta-grid a { color: #0284C7; text-decoration: none; font-weight: 600; }
+    .meta-grid a:hover { text-decoration: underline; }
+    h2 {
+      color: var(--navy);
+      font-size: 19px;
+      border-bottom: 2px solid var(--teal);
+      padding-bottom: 6px;
+      margin: 34px 0 14px;
+    }
+    h3 {
+      color: var(--teal);
+      font-size: 15.5px;
+      margin: 18px 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13.5px;
+    }
+    th {
+      background: var(--navy);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+    }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    .dp-table th, .dp-table td {
+      text-align: center;
+      padding: 5px 6px;
+      font-size: 12.2px;
+      font-family: Consolas, 'Courier New', monospace;
+    }
+    .dp-table td:first-child, .dp-table th:first-child { text-align: left; font-weight: 700; }
+    .highlight { background: #DCFCE7 !important; font-weight: 700; color: #166534; }
+    .callout {
+      background: #F0FDF4;
+      border: 1px solid #86EFAC;
+      border-left: 4px solid #16A34A;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 13.8px;
+    }
+    .callout-warn {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 13.8px;
+    }
+    figure {
+      margin: 18px 0;
+      text-align: center;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      display: block;
+      margin: 0 auto;
+    }
+    figcaption {
+      margin-top: 8px;
+      font-size: 12.8px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    code, pre {
+      font-family: Consolas, 'Courier New', monospace;
+      background: #F1F5F9;
+      border-radius: 4px;
+    }
+    code { padding: 2px 5px; font-size: 13px; color: #0F172A; }
+    pre {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.45;
+      border-radius: 6px;
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .page { box-shadow: none; padding: 18px 24px; max-width: 100%; }
+      figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker">Capstone Assignment Final Report &bull; 100 Marks</div>
+  <h1>Intelligent Courier Planning System</h1>
+  <p class="subtitle">Integrated Parcel Prioritization, Deadline-Aware 0/1 Knapsack Packing, Validated Dijkstra Shortest Paths, and Nearest-Neighbor TSP Optimization in Python</p>
+
+  <div class="meta-grid">
+    <div><b>Student Name:</b> Tushant Rahtee</div>
+    <div><b>Roll Number:</b> 2501660047</div>
+    <div><b>Language:</b> Python 3</div>
+    <div><b>Submission Type:</b> Individual Capstone</div>
+    <div style="grid-column: 1 / -1;"><b>GitHub Repository:</b> <a href="https://github.com/Kamal088/DAA-CAPSTONE" target="_blank">https://github.com/Kamal088/DAA-CAPSTONE</a></div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <h2>Phase 1: Courier Problem Design, Validation &amp; Architecture (20 Marks)</h2>
+  <p>An urban courier hub dispatches a capacity-constrained delivery van (<code>W = 12 kg</code>) from a central <code>Warehouse</code> across a weighted road network. Each parcel carries an ID, destination node, weight (kg), base priority value, and delivery deadline (hours). To avoid hardcoded inputs, <code>courier_system.py</code> supports both external JSON datasets (<code>sample_data.json</code>) and interactive keyboard entry (<code>--interactive</code>).</p>
+
+  <figure>
+    <img src="diagrams/problem_design_diagram.png" alt="Problem Design and Algorithmic Pipeline Diagram" />
+    <figcaption>Figure 1: End-to-End Problem Design, Validation Safeguards, and Algorithmic Pipeline</figcaption>
+  </figure>
+
+  <h3>1.1 Input Validation &amp; Graph Integrity Safeguards</h3>
+  <ul>
+    <li><b>Graph Validation (<code>DeliveryGraph.add_edge</code>):</b> Strictly rejects negative weights, zero distances, <code>NaN</code>, <code>inf</code>, non-numeric inputs, empty node names, and self-loops with descriptive <code>ValueError</code> diagnostics so Dijkstra's non-negative weight precondition always holds.</li>
+    <li><b>Parcel Validation (<code>Parcel.__post_init__</code>):</b> Ensures strictly positive integer weights and deadlines plus non-negative base priority scores before DP table construction.</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Destination</th><th>Weight (kg)</th><th>Base Priority</th><th>Deadline (hrs)</th><th>Urgency Bonus (+60/d)</th><th>Effective Score</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>P1</td><td>Sector_A</td><td>4</td><td>45</td><td>2</td><td>+30</td><td>75</td></tr>
+      <tr><td>P2</td><td>Sector_B</td><td>3</td><td>35</td><td>1</td><td>+60</td><td><b>95</b></td></tr>
+      <tr><td>P3</td><td>Sector_C</td><td>5</td><td>60</td><td>3</td><td>+20</td><td>80</td></tr>
+      <tr><td>P4</td><td>Sector_D</td><td>2</td><td>30</td><td>1</td><td>+60</td><td><b>90</b></td></tr>
+      <tr><td>P5</td><td>Sector_E</td><td>4</td><td>50</td><td>2</td><td>+30</td><td>80</td></tr>
+      <tr><td>P6</td><td>Sector_F</td><td>6</td><td>55</td><td>8</td><td>+8</td><td>63</td></tr>
+      <tr><td>P7</td><td>Sector_B</td><td>1</td><td>20</td><td>2</td><td>+30</td><td>50</td></tr>
+    </tbody>
+  </table>
+
+  <!-- PHASE 2 -->
+  <h2>Phase 2: Package Prioritization &amp; Deadline-Aware Box Filling (20 Marks)</h2>
+  <h3>2.1 Merge Sort Prioritization — O(n log n)</h3>
+  <p>Parcels are sorted using stable <b>Merge Sort</b> by earliest <code>deadline</code> ascending, breaking ties by <code>effective_priority</code> descending: <code>P2 (1h) &rarr; P4 (1h) &rarr; P5 (2h) &rarr; P1 (2h) &rarr; P7 (2h) &rarr; P3 (3h) &rarr; P6 (8h)</code>.</p>
+
+  <h3>2.2 Deadline-Aware 0/1 Knapsack Dynamic Programming — O(n &times; W)</h3>
+  <p>A naive 0/1 Knapsack maximizing only raw <code>priority_value</code> can reject an urgent 1-hour parcel in favour of an 8-hour parcel. To solve this directly inside Knapsack, each parcel's optimization score incorporates deadline urgency: <code>effective_score = priority_value + round(60 / deadline)</code>. Bottom-up DP evaluates <code>dp[i][w] = max(dp[i-1][w], eff_i + dp[i-1][w - w_i])</code>.</p>
+
+  <table class="dp-table">
+    <thead>
+      <tr><th>Item / Cap</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0 (None)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>P2 (w=3, e=95)</td><td>0</td><td>0</td><td>0</td><td>95</td><td>95</td><td>95</td><td>95</td><td>95</td><td>95</td><td>95</td><td>95</td><td>95</td><td>95</td></tr>
+      <tr><td>P4 (w=2, e=90)</td><td>0</td><td>0</td><td>90</td><td>95</td><td>95</td><td>185</td><td>185</td><td>185</td><td>185</td><td>185</td><td>185</td><td>185</td><td>185</td></tr>
+      <tr><td>P5 (w=4, e=80)</td><td>0</td><td>0</td><td>90</td><td>95</td><td>95</td><td>185</td><td>185</td><td>185</td><td>185</td><td>265</td><td>265</td><td>265</td><td>265</td></tr>
+      <tr><td>P1 (w=4, e=75)</td><td>0</td><td>0</td><td>90</td><td>95</td><td>95</td><td>185</td><td>185</td><td>185</td><td>185</td><td>265</td><td>265</td><td>265</td><td>265</td></tr>
+      <tr><td>P7 (w=1, e=50)</td><td>0</td><td>50</td><td>90</td><td>140</td><td>145</td><td>185</td><td>235</td><td>235</td><td>235</td><td>265</td><td>315</td><td>315</td><td>315</td></tr>
+      <tr><td>P3 (w=5, e=80)</td><td>0</td><td>50</td><td>90</td><td>140</td><td>145</td><td>185</td><td>235</td><td>235</td><td>235</td><td>265</td><td>315</td><td>315</td><td>315</td></tr>
+      <tr><td>P6 (w=6, e=63)</td><td>0</td><td>50</td><td>90</td><td>140</td><td>145</td><td>185</td><td>235</td><td>235</td><td>235</td><td>265</td><td>315</td><td>315</td><td class="highlight">315</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <b>Optimized Packing Plan Result:</b> Backtracking selects <b>4 parcels</b>: <code>P2 (Sector_B, 3 kg, 1h)</code>, <code>P4 (Sector_D, 2 kg, 1h)</code>, <code>P5 (Sector_E, 4 kg, 2h)</code>, and <code>P7 (Sector_B, 1 kg, 2h)</code>. Total Weight Used = <b>10 / 12 kg</b> | Max Effective Score = <b>315</b> (Base Priority Sum = 135). Both urgent 1-hour parcels are loaded while the 8-hour parcel (<code>P6</code>) is deferred.
+  </div>
+
+  <div class="callout-warn">
+    <b>Architectural Limitation Note:</b> While deadline-weighted scoring ensures urgent parcels win during packing, 0/1 Knapsack remains decoupled from actual road travel times. Our prototype adds a post-routing <b>Deadline Feasibility Audit</b> (verifying ETA &le; Deadline for every loaded parcel), and notes that hard time-window enforcement across dense networks requires a coupled <b>Capacitated Vehicle Routing Problem with Time Windows (CVRPTW)</b> formulation.
+  </div>
+
+  <!-- PHASE 3 -->
+  <h2>Phase 3: Route Maker, Reachability Safeguards &amp; TSP Sequencing (20 Marks)</h2>
+  <p>Using the undirected weighted adjacency list, <b>Dijkstra's Algorithm</b> (with Python's binary min-heap <code>heapq</code>) computes exact shortest distances from the <code>Warehouse</code> and between all active stops in <code>O((V + E) log V)</code> time. Before sequencing, <code>nearest_neighbor_tsp()</code> verifies that every stop exists in the graph and has a finite distance from the depot; any disconnected or unknown destination triggers a clear error/exclusion instead of corrupting the route with <code>inf</code>.</p>
+
+  <figure>
+    <img src="diagrams/delivery_graph_route.png" alt="Weighted Delivery Graph and Nearest-Neighbor TSP Route" />
+    <figcaption>Figure 2: Weighted Delivery Road Network and Nearest-Neighbor TSP Route (Total Length = 17.0 km)</figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr><th>Leg</th><th>From &rarr; To</th><th>Shortest Distance</th><th>Reconstructed Road Path</th><th>ETA &amp; Deadline Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Leg 1</td><td>Warehouse &rarr; Sector_B</td><td>2.0 km</td><td>Warehouse &rarr; Sector_B</td><td>P2 (0.13h &le; 1h), P7 (0.13h &le; 2h) &mdash; <b>ON TIME</b></td></tr>
+      <tr><td>Leg 2</td><td>Sector_B &rarr; Sector_D</td><td>3.0 km</td><td>Sector_B &rarr; Sector_D</td><td>P4 (0.58h &le; 1h) &mdash; <b>ON TIME</b></td></tr>
+      <tr><td>Leg 3</td><td>Sector_D &rarr; Sector_E</td><td>4.0 km</td><td>Sector_D &rarr; Sector_E</td><td>P5 (1.10h &le; 2h) &mdash; <b>ON TIME</b></td></tr>
+      <tr><td>Leg 4</td><td>Sector_E &rarr; Warehouse</td><td>8.0 km</td><td>Sector_E &rarr; Sector_C &rarr; Sector_B &rarr; Warehouse</td><td>Return to Depot</td></tr>
+      <tr><td colspan="2"><b>Total Ordered Delivery Route</b></td><td class="highlight"><b>17.0 km</b></td><td colspan="2"><code>Warehouse &rarr; Sector_B &rarr; Sector_D &rarr; Sector_E &rarr; Warehouse</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- PHASE 4 -->
+  <h2>Phase 4: Multi-Run Performance Testing &amp; Optimization (20 Marks)</h2>
+  <p><code>benchmark.py</code> evaluates all four core algorithmic stages across five progressively larger connected datasets (<code>N=10</code> to <code>N=250</code>). To eliminate single-run OS jitter, each dataset executes <b>1 warm-up run + 10 timed runs</b> and reports both <b>Average (Mean)</b> and <b>Median</b> runtimes in milliseconds.</p>
+
+  <table>
+    <thead>
+      <tr><th>Dataset</th><th>Nodes</th><th>Cap</th><th>Merge Sort Avg / Med (ms)</th><th>Deadline DP Avg / Med (ms)</th><th>Dijkstra Avg / Med (ms)</th><th>NN-TSP Avg / Med (ms)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Tiny (N=10)</td><td>8</td><td>25</td><td>0.0249 / 0.0248</td><td>0.1280 / 0.1239</td><td>0.0142 / 0.0126</td><td>0.0917 / 0.0891</td></tr>
+      <tr><td>Small (N=25)</td><td>15</td><td>50</td><td>0.0945 / 0.0932</td><td>0.5942 / 0.5931</td><td>0.0265 / 0.0261</td><td>0.3035 / 0.3000</td></tr>
+      <tr><td>Medium (N=60)</td><td>30</td><td>100</td><td>0.2933 / 0.2911</td><td>3.2018 / 2.7599</td><td>0.0547 / 0.0521</td><td>1.1203 / 1.0683</td></tr>
+      <tr><td>Large (N=120)</td><td>50</td><td>150</td><td>0.6376 / 0.6407</td><td>9.2802 / 8.2430</td><td>0.0905 / 0.0863</td><td>2.6177 / 2.4182</td></tr>
+      <tr><td>X-Large (N=250)</td><td>80</td><td>200</td><td>1.6781 / 1.6737</td><td>23.3276 / 22.5361</td><td>0.2272 / 0.2659</td><td>5.8080 / 5.1573</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="runtime_chart.png" alt="Multi-Run Mean and Median Runtime Comparison Chart" />
+    <figcaption>Figure 3: Side-by-Side Average (Mean) and Median Execution Times Across 10 Timed Runs</figcaption>
+  </figure>
+
+  <h3>4.1 Bottleneck Analysis &amp; Future Optimization Suggestions</h3>
+  <ul>
+    <li><b>Primary Bottleneck — 0/1 Knapsack DP:</b> Scales pseudo-polynomially as <code>O(n &times; W)</code> (~23.3 ms mean at <code>N=250, W=200</code>). Memory can be reduced from <code>O(n &times; W)</code> to <code>O(W)</code> using a 1D rolling DP array when full table printing is not needed, or accelerated with Branch-and-Bound for large capacities.</li>
+    <li><b>Route Quality — 2-Opt Local Search:</b> Applying 2-opt edge swaps on the Nearest-Neighbor TSP tour eliminates crossing paths and typically reduces distance by 10%&ndash;20% at negligible computational cost.</li>
+    <li><b>Graph Speedup — A* Search &amp; Distance Caching:</b> Precomputing all-pairs shortest distances for static city maps or replacing Dijkstra with A* using GPS Haversine heuristics cuts multi-stop routing overhead dramatically.</li>
+    <li><b>Coupled Scheduling — CVRPTW:</b> Integrating time-window constraints directly into route construction guarantees hard SLA compliance under heavy traffic.</li>
+  </ul>
+
+  <!-- PHASE 5 -->
+  <h2>Phase 5: Execution Screenshots &amp; Demonstration Evidence (20 Marks)</h2>
+
+  <figure>
+    <img src="screenshots/vscode_live_execution.jpg" alt="Actual VS Code Execution on Local Machine" style="max-height: 480px;" />
+    <figcaption>Figure 4: Actual Local VS Code Execution Proof on Student Machine</figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/screenshot_dp_table.png" alt="Phase 2 Merge Sort and DP Table Output" />
+    <figcaption>Figure 5: Phase 2 Execution — Merge Sort Prioritization, Deadline-Aware DP Table &amp; Optimal Packing Plan</figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/screenshot_route_output.png" alt="Phase 3 Dijkstra, TSP Route and Deadline Audit Output" />
+    <figcaption>Figure 6: Phase 3 Execution — Dijkstra Shortest Paths, 17.0 km TSP Route &amp; Deadline Feasibility Audit</figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/screenshot_validations.png" alt="Automated Edge-Case and Validation Test Suite Output" />
+    <figcaption>Figure 7: Automated Edge-Case Verification — 1h vs 8h Deadline Test, Unreachable Location Detection &amp; Negative Edge Rejection</figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/screenshot_benchmark_output.png" alt="Phase 4 Multi-Run Benchmark Console Output" />
+    <figcaption>Figure 8: Phase 4 Execution — 10-Run Average &amp; Median Performance Benchmark Table</figcaption>
+  </figure>
+
+  <h3>5.1 Live Demonstration Commands</h3>
+  <pre>python courier_system.py --json sample_data.json   # Run verified JSON dataset (Phases 1–3 + Audit)
+python courier_system.py --interactive             # Live custom parcel &amp; graph entry demo
+python test_edge_cases.py                          # Prove deadline, unreachable &amp; negative-edge safeguards
+python benchmark.py                                # Run 10x Mean/Median benchmarks &amp; regenerate chart</pre>
+</div>
+</body>
+</html>
